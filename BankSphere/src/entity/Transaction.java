@@ -1,36 +1,61 @@
 package entity;
 
+import exception.AccountFrozenException;
+import exception.InsufficientBalanceException;
+import exception.InvalidTransactionAmountException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class Transaction {
-
-    private int transactionID;
-    private int accountID;
+    private int transactionId;
+    private int accountId;
     private String transactionType;
     private BigDecimal amount;
     private LocalDateTime transactionDate;
-    private Integer relatedAccountID;
+    private Integer relatedAccountId;
 
     public Transaction() {
+        this.transactionDate = LocalDateTime.now();
     }
 
-    // Getters and Setters
-
-    public int getTransactionID() {
-        return transactionID;
+    public Transaction(int transactionId, int accountId, String transactionType, BigDecimal amount,
+                       LocalDateTime transactionDate, Integer relatedAccountId) {
+        this.transactionId = transactionId;
+        this.accountId = accountId;
+        this.transactionType = transactionType;
+        setAmount(amount);
+        this.transactionDate = transactionDate != null ? transactionDate : LocalDateTime.now();
+        this.relatedAccountId = relatedAccountId;
     }
 
-    public void setTransactionID(int transactionID) {
-        this.transactionID = transactionID;
+    public void execute() throws InvalidTransactionAmountException, AccountFrozenException, InsufficientBalanceException {
+        validateStrictlyPositiveAmount();
     }
 
-    public int getAccountID() {
-        return accountID;
+    public void reverse() throws InvalidTransactionAmountException {
+        validateStrictlyPositiveAmount();
     }
 
-    public void setAccountID(int accountID) {
-        this.accountID = accountID;
+    protected void validateStrictlyPositiveAmount() throws InvalidTransactionAmountException {
+        if (this.amount == null || this.amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new InvalidTransactionAmountException("Transaction amount must be strictly positive");
+        }
+    }
+
+    public int getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(int transactionId) {
+        this.transactionId = transactionId;
+    }
+
+    public int getAccountId() {
+        return accountId;
+    }
+
+    public void setAccountId(int accountId) {
+        this.accountId = accountId;
     }
 
     public String getTransactionType() {
@@ -57,11 +82,18 @@ public class Transaction {
         this.transactionDate = transactionDate;
     }
 
-    public Integer getRelatedAccountID() {
-        return relatedAccountID;
+    public Integer getRelatedAccountId() {
+        return relatedAccountId;
     }
 
-    public void setRelatedAccountID(Integer relatedAccountID) {
-        this.relatedAccountID = relatedAccountID;
+    public void setRelatedAccountId(Integer relatedAccountId) {
+        this.relatedAccountId = relatedAccountId;
+    }
+
+    @Override
+    public String toString() {
+        return "Transaction{transactionId=" + transactionId + ", accountId=" + accountId
+                + ", type='" + transactionType + "', amount=" + amount
+                + ", date=" + transactionDate + ", relatedAccountId=" + relatedAccountId + "}";
     }
 }

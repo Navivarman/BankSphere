@@ -1,31 +1,51 @@
 package entity;
 
-public class Customer {
+import exception.DuplicateCustomerException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
-    private int customerID;
+public class Customer {
+    private int customerId;
     private String firstName;
     private String lastName;
     private String email;
-    private String nationalID;
+    private String nationalId;
+    private List<Account> accounts;
 
     public Customer() {
+        this.accounts = new ArrayList<>();
     }
 
-    public Customer(int customerID, String firstName,
-                    String lastName, String email, String nationalID) {
-        this.customerID = customerID;
+    public Customer(int customerId, String firstName, String lastName, String email, String nationalId) {
+        this();
+        this.customerId = customerId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.nationalID = nationalID;
+        this.nationalId = nationalId;
     }
 
-    public int getCustomerID() {
-        return customerID;
+    public void openAccount(Account account) {
+        if (account != null) {
+            account.setCustomerId(this.customerId);
+            this.accounts.add(account);
+        }
     }
 
-    public void setCustomerID(int customerID) {
-        this.customerID = customerID;
+    public static void validateUniqueNationalId(String nationalId, Set<String> registeredNationalIds)
+            throws DuplicateCustomerException {
+        if (nationalId != null && registeredNationalIds != null && registeredNationalIds.contains(nationalId)) {
+            throw new DuplicateCustomerException("NationalID already exists: " + nationalId);
+        }
+    }
+
+    public int getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
     }
 
     public String getFirstName() {
@@ -52,11 +72,25 @@ public class Customer {
         this.email = email;
     }
 
-    public String getNationalID() {
-        return nationalID;
+    public String getNationalId() {
+        return nationalId;
     }
 
-    public void setNationalID(String nationalID) {
-        this.nationalID = nationalID;
+    public void setNationalId(String nationalId) {
+        this.nationalId = nationalId;
+    }
+
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<Account> accounts) {
+        this.accounts = accounts != null ? accounts : new ArrayList<>();
+    }
+
+    @Override
+    public String toString() {
+        return "Customer{customerId=" + customerId + ", name='" + firstName + " " + lastName
+                + "', email='" + email + "', nationalId='" + nationalId + "'}";
     }
 }

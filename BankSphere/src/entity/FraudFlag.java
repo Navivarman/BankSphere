@@ -3,30 +3,46 @@ package entity;
 import java.time.LocalDateTime;
 
 public class FraudFlag {
-
-    private int flagID;
-    private int transactionID;
+    private int flagId;
+    private int transactionId;
     private String reason;
     private LocalDateTime flaggedOn;
     private boolean reviewed;
 
     public FraudFlag() {
+        this.flaggedOn = LocalDateTime.now();
+        this.reviewed = false;
     }
 
-    public int getFlagID() {
-        return flagID;
+    public FraudFlag(int flagId, int transactionId, String reason, LocalDateTime flaggedOn, boolean reviewed) {
+        this.flagId = flagId;
+        this.transactionId = transactionId;
+        this.reason = reason;
+        this.flaggedOn = flaggedOn != null ? flaggedOn : LocalDateTime.now();
+        this.reviewed = reviewed;
     }
 
-    public void setFlagID(int flagID) {
-        this.flagID = flagID;
+    public void markReviewed() {
+        if (this.reviewed) {
+            throw new IllegalStateException("FraudFlag " + flagId + " has already been reviewed");
+        }
+        this.reviewed = true;
     }
 
-    public int getTransactionID() {
-        return transactionID;
+    public int getFlagId() {
+        return flagId;
     }
 
-    public void setTransactionID(int transactionID) {
-        this.transactionID = transactionID;
+    public void setFlagId(int flagId) {
+        this.flagId = flagId;
+    }
+
+    public int getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(int transactionId) {
+        this.transactionId = transactionId;
     }
 
     public String getReason() {
@@ -51,5 +67,11 @@ public class FraudFlag {
 
     public void setReviewed(boolean reviewed) {
         this.reviewed = reviewed;
+    }
+
+    @Override
+    public String toString() {
+        return "FraudFlag{flagId=" + flagId + ", transactionId=" + transactionId + ", reason='" + reason
+                + "', flaggedOn=" + flaggedOn + ", reviewed=" + reviewed + "}";
     }
 }
